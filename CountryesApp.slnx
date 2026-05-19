@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ClassLibrary1/ClassLibrary1.csproj" />
+  <Project Path="CountryesApp/CountryesApp.csproj" />
+  <Project Path="CountryesContext/CountryesContext.csproj" />
+</Solution>
