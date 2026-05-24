@@ -121,22 +121,25 @@ namespace CodeFirst.EagerLoading
                             return;
                     }
                     ;
-
+                    
+                    Console.WriteLine("Вся інформація про країни:\n");
 
                     static void ShowAllContinents()
                     {
                         Console.Clear();
-                        using (var db = new CountryesContext())
-                        {
+                    using (var db = new CountryesContext())
+                    {
                             var query = from co in db.Continents
                                         select co;
-                            int iter = 0;
+                        int iter = 0;
                             foreach (var i in query)
                                 Console.WriteLine($"Континент #{++iter} {i.Name}");
                         }
                         Console.ReadKey();
                     }
-
+                    
+                }
+                ShowAllInfo();
 
                     static void AddNewContinent()
                     {
@@ -148,47 +151,52 @@ namespace CodeFirst.EagerLoading
                             continentname = Console.ReadLine()!;
                         }
                         while (continentname.Trim().IsNullOrEmpty());
-                        using (var db = new CountryesContext())
-                        {
+                using (var db = new CountryesContext())
+                {
                             var continent = new Continent { Name = continentname };
                             db.Continents.Add(continent);
                             db.SaveChanges();
                             Console.WriteLine("Континент успішно додано!");
-
-                        }
-                        Console.ReadKey();
+                    
+                    foreach (var st in quer)
+                    {
+                        Console.Write($"{st.Name}\n");
                     }
+                        Console.ReadKey();
+                }
 
+                Console.Write("\n______Назви столиць: ______\n");
 
                     static void EditContinent()
                     {
                         Console.Clear();
-                        using (var db = new CountryesContext())
-                        {
+                using (var db = new CountryesContext())
+                {
                             Console.WriteLine("Введіть порядковий номер континенту: ");
                             int number = int.Parse(Console.ReadLine()!);
                             var query = (from gr in db.Continents
                                          select gr).ToList()[number - 1];
                             string continentname;
                             do
-                            {
+                    {
                                 Console.WriteLine("Введіть нову назву континенту: ");
                                 continentname = Console.ReadLine()!;
-                            }
+                    }
                             while (continentname.Trim().IsNullOrEmpty());
                             query.Name = continentname;
                             db.SaveChanges();
                             Console.WriteLine("Континент успішно змінено!");
-                        }
+                }
                         Console.ReadKey();
                     }
 
+                Console.Write("\n______Європейські країни______\n");
 
                     static void RemoveContinent()
                     {
                         Console.Clear();
-                        using (var db = new CountryesContext())
-                        {
+                using (var db = new CountryesContext())
+                {
                             Console.WriteLine("Введіть порядковий номер континенту: ");
                             int number = int.Parse(Console.ReadLine()!);
                             var query = (from gr in db.Continents
@@ -196,22 +204,22 @@ namespace CodeFirst.EagerLoading
                             db.Continents.RemoveRange(query);
                             db.SaveChanges();
                             Console.WriteLine("Континент успішно видалено!");
-                        }
-                        Console.ReadKey();
                     }
+                        Console.ReadKey();
+                }
 
                     static void ShowAllCountries()
                     {
                         Console.Clear();
                         Console.WriteLine("Вся інформація про країни:\n");
 
-                        using (var db = new CountryesContext())
-                        {
+                using (var db = new CountryesContext())
+                {
                             var query = (from st in db.Countryes.Include(s => s.Continents)
-                                         select st).ToList();
+                               select st).ToList();
                             int iter = 0;
                             foreach (var st in query)
-                            {
+                    {
                                 Console.Write($"Країна #{++iter}{st.Name,15}");
                                 Console.Write($"{st.Capital,15}");
                                 Console.Write($"{st.CountPeople,17}");
@@ -219,32 +227,33 @@ namespace CodeFirst.EagerLoading
                                 Console.WriteLine($"{st.Continents?.Name,10}");
                             }
 
-                        }
-                        Console.ReadKey();
+                        Console.Write($"{st.Name}\n");
                     }
+                        Console.ReadKey();
+                }
 
                     static void ShowCountryesByContinent()
 
                     {
                         Console.Clear();
-                        using (var db = new CountryesContext())
-                        {
+                using (var db = new CountryesContext())
+                {
                             Console.WriteLine("Введіть порядковий номер континенту: ");
                             int number = int.Parse(Console.ReadLine()!);
                             var query = (from gr in db.Continents
                                          select gr).ToList()[number - 1];
                             int iter = 0;
                             foreach (var st in query.Countryes!)
-                            {
+                    {
                                 Console.Write($"Країна #{++iter}{st.Name,15}");
                                 Console.Write($"{st.Capital,15}");
                                 Console.Write($"{st.CountPeople,17}");
                                 Console.Write($"{st.Area,10}");
                                 Console.WriteLine($"{st.Continents?.Name,10}");
                             }
-                        }
-                        Console.ReadKey();
                     }
+                        Console.ReadKey();
+                }
 
 
                     static void AddNewCountry()
@@ -252,8 +261,8 @@ namespace CodeFirst.EagerLoading
                         Console.Clear();
                         string name, capital;
 
-                        using (var db = new CountryesContext())
-                        {
+                using (var db = new CountryesContext())
+                {
                             do
                             {
                                 Console.WriteLine("Введіть ім'я країни: ");
@@ -261,7 +270,7 @@ namespace CodeFirst.EagerLoading
                             }
                             while (Name.Trim().IsNullOrEmpty());
                             do
-                            {
+                    {
                                 Console.WriteLine("Введіть ім'я столиці: ");
                                 capital = Console.ReadLine()!;
                             }
@@ -279,17 +288,18 @@ namespace CodeFirst.EagerLoading
                             db.SaveChanges();
                             Console.WriteLine("Країну успішно додано!");
 
-                        }
-                        Console.ReadKey();
+                        Console.Write($"{st.Name}\n");
                     }
+                        Console.ReadKey();
+                }
 
                     static void EditCountry()
                     {
                         Console.Clear();
                         string name, capital;
 
-                        using (var db = new CountryesContext())
-                        {
+                using (var db = new CountryesContext())
+                {
                             Console.WriteLine("Введіть порядковий номер країни: ");
                             int number = int.Parse(Console.ReadLine()!);
                             var country = (from st in db.Countryes
@@ -323,15 +333,16 @@ namespace CodeFirst.EagerLoading
                             db.SaveChanges();
                             Console.WriteLine("Дані країни успішно змінено!");
 
-                        }
-                        Console.ReadKey();
+                        Console.Write($"{st.Name}, {st.Area}\n");
                     }
+                        Console.ReadKey();
+                }
 
                     static void RemoveCountry()
                     {
                         Console.Clear();
-                        using (var db = new CountryesContext())
-                        {
+                using (var db = new CountryesContext())
+                {
                             Console.WriteLine("Введіть порядковий номер країни: ");
                             int numbe = int.Parse(Console.ReadLine()!);
                             var countr = (from st in db.Countryes
@@ -343,8 +354,8 @@ namespace CodeFirst.EagerLoading
                         }
                         Console.ReadKey();
                     }
+                    }
                 }
-            }
 
 
             catch (Exception ex)
