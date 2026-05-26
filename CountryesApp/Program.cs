@@ -1,11 +1,9 @@
-﻿using Azure;
-using ClassLibrary1;
+﻿using ClassLibrary1;
 using CountryesContext1;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
-using static System.Net.Mime.MediaTypeNames;
+
 
 namespace CodeFirst.EagerLoading
 {
@@ -121,8 +119,15 @@ namespace CodeFirst.EagerLoading
                             return;
                     }
                     ;
-                    
-                    Console.WriteLine("Вся інформація про країни:\n");
+                }
+            }
+
+
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+
 
                     static void ShowAllContinents()
                     {
@@ -139,7 +144,7 @@ namespace CodeFirst.EagerLoading
                     }
                     
                 }
-                ShowAllInfo();
+                
 
                     static void AddNewContinent()
                     {
@@ -157,15 +162,12 @@ namespace CodeFirst.EagerLoading
                             db.Continents.Add(continent);
                             db.SaveChanges();
                             Console.WriteLine("Континент успішно додано!");
-                    
-                    foreach (var st in quer)
-                    {
-                        Console.Write($"{st.Name}\n");
+                 
                     }
                         Console.ReadKey();
                 }
 
-                Console.Write("\n______Назви столиць: ______\n");
+
 
                     static void EditContinent()
                     {
@@ -190,7 +192,7 @@ namespace CodeFirst.EagerLoading
                         Console.ReadKey();
                     }
 
-                Console.Write("\n______Європейські країни______\n");
+                
 
                     static void RemoveContinent()
                     {
@@ -208,6 +210,8 @@ namespace CodeFirst.EagerLoading
                         Console.ReadKey();
                 }
 
+
+
                     static void ShowAllCountries()
                     {
                         Console.Clear();
@@ -215,7 +219,7 @@ namespace CodeFirst.EagerLoading
 
                 using (var db = new CountryesContext())
                 {
-                            var query = (from st in db.Countryes.Include(s => s.Continents)
+                            var query = (from st in db.Countryes
                                select st).ToList();
                             int iter = 0;
                             foreach (var st in query)
@@ -227,10 +231,12 @@ namespace CodeFirst.EagerLoading
                                 Console.WriteLine($"{st.Continents?.Name,10}");
                             }
 
-                        Console.Write($"{st.Name}\n");
+                       
                     }
                         Console.ReadKey();
                 }
+
+
 
                     static void ShowCountryesByContinent()
 
@@ -268,7 +274,7 @@ namespace CodeFirst.EagerLoading
                                 Console.WriteLine("Введіть ім'я країни: ");
                                 name = Console.ReadLine()!;
                             }
-                            while (Name.Trim().IsNullOrEmpty());
+                            while (name.Trim().IsNullOrEmpty());
                             do
                     {
                                 Console.WriteLine("Введіть ім'я столиці: ");
@@ -288,10 +294,12 @@ namespace CodeFirst.EagerLoading
                             db.SaveChanges();
                             Console.WriteLine("Країну успішно додано!");
 
-                        Console.Write($"{st.Name}\n");
+                       
                     }
                         Console.ReadKey();
                 }
+
+
 
                     static void EditCountry()
                     {
@@ -332,11 +340,11 @@ namespace CodeFirst.EagerLoading
                             country.Continents = continent;
                             db.SaveChanges();
                             Console.WriteLine("Дані країни успішно змінено!");
-
-                        Console.Write($"{st.Name}, {st.Area}\n");
                     }
                         Console.ReadKey();
                 }
+
+
 
                     static void RemoveCountry()
                     {
@@ -358,11 +366,4 @@ namespace CodeFirst.EagerLoading
                 }
 
 
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-            }
-        }
-
-    }
-}
+     
